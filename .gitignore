@@ -1,0 +1,15 @@
+# Data files
+sra_data/
+results/*.bam
+results/*.bam.bai
+
+# Reference files
+reference.fasta
+reference.fasta.*
+
+# Python
+__pycache__/
+*.pyc
+
+# Misc
+.DS_Store
