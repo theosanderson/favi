@@ -2,7 +2,7 @@
 """
 Variant calling pipeline for favipiravir SARS-CoV-2 study.
 Maps reads to reference, calculates base frequencies, and calls mutations
-present in samples (>5%) but not in the strain reference (<1%).
+present in samples (>2%) but not in the strain reference (<1%).
 """
 
 import os
@@ -331,13 +331,23 @@ def main():
     # Also write a summary
     summary_file = f"{RESULTS_DIR}/mutation_summary.txt"
     with open(summary_file, 'w') as f:
-        f.write("Mutation calls: present in sample (>5%) but not in strain (<1%)\n")
+        f.write("Mutation calls: present in sample (>2%) but not in strain (<1%)\n")
         f.write("=" * 60 + "\n\n")
         for sample_name, mutations in sorted(results.items()):
             mut_list = [m[0] for m in mutations]
             f.write(f"{sample_name}: {', '.join(mut_list) if mut_list else 'No mutations'}\n")
 
+    # Write combined unique mutations
+    combined_file = f"{RESULTS_DIR}/mutations_combined.txt"
+    all_mutations = set()
+    for mutations in results.values():
+        for mut, freq, depth in mutations:
+            all_mutations.add(mut)
+    with open(combined_file, 'w') as f:
+        f.write(','.join(sorted(all_mutations)))
+
     print(f"Summary written to {summary_file}")
+    print(f"Combined mutations written to {combined_file}")
     print("\nDone!")
 
 
